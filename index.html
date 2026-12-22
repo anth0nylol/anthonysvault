@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Anthony’s Vault</title>
-<meta name="description" content="Orderflow tools for ES, built on Sierra Chart. Studies, setups and a private Discord. $100 / month.">
+<meta name="description" content="Custom Sierra Chart tools that map ES inventory from volume, so you can see which side is underwater.">
 <meta name="theme-color" content="#050505"><link rel="canonical" href="https://anthonysvault.com/">
 <link rel="icon" href="assets/vault.svg" type="image/svg+xml">
-<meta property="og:title" content="Anthony’s Vault"><meta property="og:description" content="Orderflow tools for ES, built on Sierra Chart.">
+<meta property="og:title" content="Anthony’s Vault"><meta property="og:description" content="See where the market is positioned."><meta property="og:image" content="https://anthonysvault.com/assets/inside/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <!-- Privacy-friendly analytics by Plausible -->
 <script async src="https://plausible.io/js/pa-Hq44Lk_SXXTGRcr0beHpS.js"></script>
 <script>
@@ -73,6 +73,11 @@
     .line{max-width:300px}
   }
 
+  .line{margin-top:26px;font-size:clamp(30px,4.6vw,58px);line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+  .sub{margin-top:14px;font-size:clamp(16px,1.5vw,19px);color:var(--ink2)}
+  a.btn{margin-top:34px;padding:18px 34px;background:var(--red);border-color:var(--red);font-size:14px;letter-spacing:.14em;text-indent:.14em;font-weight:500}
+  a.btn:hover{background:#ad2129;border-color:#ad2129}
+  @media (max-width:600px){.line{max-width:340px}}
 </style>
 </head>
 <body>
@@ -85,15 +90,14 @@
 <main id="page">
   <img class="mk" id="smallMark" alt="">
   <div class="name">ANTHONY'S VAULT</div>
-  <div class="line">Orderflow tools for ES, built on Sierra Chart.</div>
-  <div class="three">STUDIES<b>·</b>SETUPS<b>·</b>DISCORD</div>
-  <div class="price">$100 <span>/ month</span></div>
-  <a class="btn" id="join" href="https://members.anthonyslab.shop/checkout?plan=149330"><span class="dot"></span>ENTER</a>
+  <h1 class="line">See where the market is positioned.</h1>
+  <p class="sub">Custom ES tools for Sierra Chart</p>
+  <a class="btn" id="join" href="inside.html">SEE THE CHARTS</a>
 </main>
 
 <footer id="foot">
   <div class="rec"><span class="dot" style="width:5px;height:5px"></span><span id="recLabel">ES · RECORDED SESSION · 10 NOV 2026</span></div>
-  <div class="nav"><a href="inside.html">INSIDE</a><a href="setup.html">SETUP GUIDE</a><a href="https://members.anthonyslab.shop/account">MEMBERS</a><a href="https://www.tiktok.com/@nasdaqant">TIKTOK</a><span class="na" style="margin-left:18px">NOT TRADING ADVICE</span></div>
+  <div class="nav"><a href="setup.html">SETUP GUIDE</a><a href="https://members.anthonyslab.shop/account">MEMBERS</a><a href="https://www.youtube.com/@AnthonysVault">YOUTUBE</a><a href="https://www.tiktok.com/@nasdaqant">TIKTOK</a><span class="na" style="margin-left:18px">NOT TRADING ADVICE</span></div>
 </footer>
 
 
@@ -250,7 +254,8 @@ start("A");
 if(matchMedia("(prefers-reduced-motion: reduce)").matches) skip();
 addEventListener("pointerdown",()=>{ if(!page.classList.contains("on")) skip(); });
 addEventListener("keydown",()=>{ if(!page.classList.contains("on")) skip(); });
-document.getElementById("join").addEventListener("click",()=>{ try{plausible("Join click")}catch(e){} });
+document.getElementById("join").addEventListener("click",()=>{ try{plausible("See the charts")}catch(e){} });
+document.getElementById("join").search=location.search;
 requestAnimationFrame(frame);
 </script>
 </body>
