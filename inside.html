@@ -1,119 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inside · Anthony’s Vault</title>
-<meta name="description" content="Three charts for ES on Sierra Chart: execution, stacks and HTF. Plus the Discord.">
-<meta name="theme-color" content="#050505"><link rel="canonical" href="https://anthonysvault.com/inside.html">
+<html lang="en"><head><meta charset="utf-8"><title>Anthony's Vault | See where the market is positioned</title>
+<meta name="description" content="Custom Sierra Chart tools that map ES inventory from volume, so you can see which side is underwater. $100 a month.">
+<link rel="canonical" href="https://anthonysvault.com/inside.html">
 <link rel="icon" href="assets/vault.svg" type="image/svg+xml">
+<meta property="og:title" content="See where the market is positioned."><meta property="og:description" content="Custom Sierra Chart tools that map ES inventory from volume."><meta property="og:type" content="website"><meta property="og:url" content="https://anthonysvault.com/inside.html"><meta property="og:image" content="https://anthonysvault.com/assets/inside/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <!-- Privacy-friendly analytics by Plausible -->
 <script async src="https://plausible.io/js/pa-Hq44Lk_SXXTGRcr0beHpS.js"></script>
-<script>
-  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
-  plausible.init()
-</script>
+<script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050505">
 <style>
-  :root{--bg:#050505;--line:#1b1c1f;--ink:#e8e8ea;--ink2:#c3c2b7;--ink3:#898781;--g3:#565a62;--red:#941C22;--red2:#c0393f;
-    --mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,"Roboto Mono",monospace;--sans:"Helvetica Neue","Inter","Segoe UI",system-ui,sans-serif}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);color:var(--ink2);font-family:var(--sans);-webkit-font-smoothing:antialiased}
-  header{max-width:1180px;margin:0 auto;padding:22px 22px 0;display:flex;align-items:center;justify-content:space-between}
-  header a.home{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink2);font-size:11.5px;letter-spacing:.45em}
-  header img{width:34px;height:34px}
-  header a.join{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--ink3);text-decoration:none}
-  header a.join:hover{color:var(--ink)}
-  .intro{text-align:center;padding:120px 22px 70px}
-  .kick{font-family:var(--mono);font-size:11px;letter-spacing:.32em;color:var(--ink3)}
-  .intro h1{margin-top:16px;font-weight:300;font-size:clamp(28px,4.6vw,42px);color:var(--ink);line-height:1.2}
-  .intro p{margin:16px auto 0;max-width:460px;line-height:1.6}
-
-  .chart{max-width:1180px;margin:0 auto;padding:70px 22px;border-top:1px solid var(--line)}
-  .chart .meta{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:22px}
-  .chart .n{font-family:var(--mono);font-size:12px;color:var(--ink3)}
-  .chart h2{font-weight:400;font-size:24px;color:var(--ink)}
-  .chart .bars{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--g3)}
-  .chart p{max-width:620px;line-height:1.65;margin-bottom:26px}
-  figure{position:relative;border:1px solid var(--line);background:#0e1014;overflow:hidden}
-  figure img{display:block;width:100%;height:auto}
-  figcaption{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--ink3);margin-top:10px}
-  .reveal{opacity:0;transform:translateY(18px);transition:opacity 1.1s ease,transform 1.1s ease}
-  .reveal.in{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
-
-  .disc{max-width:1180px;margin:0 auto;padding:70px 22px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:0}
-  .disc div{padding:0 26px 0 0}
-  .disc b{display:block;font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.24em;color:var(--ink);margin-bottom:10px}
-  .disc span{font-size:15px;line-height:1.6}
-  .disc .h{grid-column:1/-1;margin-bottom:30px}
-  @media(max-width:720px){.disc{grid-template-columns:1fr}.disc div{padding:0 0 24px}}
-
-  .end{text-align:center;padding:90px 22px 60px;border-top:1px solid var(--line)}
-  .end .price{font-family:var(--mono);font-size:13px;letter-spacing:.12em;color:var(--ink2)}
-  .end .price span{color:var(--ink3)}
-  a.btn{display:inline-flex;align-items:center;gap:12px;margin-top:18px;padding:14px 30px;border:1px solid #2c2d31;color:var(--ink);text-decoration:none;font-size:12px;letter-spacing:.42em;text-indent:.42em}
-  a.btn:hover{border-color:var(--red);background:rgba(148,28,34,.12)}
-  .dot{width:6px;height:6px;border-radius:50%;background:var(--red2);box-shadow:0 0 10px var(--red2)}
-  .end small{display:block;margin-top:22px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--ink3)}
-  footer{max-width:1180px;margin:0 auto;padding:26px 22px 40px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--ink3);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-  footer a{color:var(--ink3);text-decoration:none}
-  footer a:hover{color:var(--ink)}
-</style>
-</head>
-<body>
-<header>
-  <a class="home" href="index.html"><img src="assets/vault.svg" alt="">ANTHONY’S VAULT</a>
-  <a class="join" href="https://members.anthonyslab.shop/checkout?plan=149330">JOIN ↗</a>
-</header>
-
-<section class="intro">
-  <div class="kick">INSIDE</div>
-  <h1>Three charts.<br>One read of the auction.</h1>
-  <p>Private studies for ES on Sierra Chart, set up as three charts that work together.</p>
-</section>
-
-<section class="chart">
-  <div class="meta"><span class="n">01</span><h2>Execution</h2><span class="bars">ES · 4 PT RANGE</span></div>
-  <p>Every distribution of the session, drawn as its POC and its buy-side and sell-side lines in the colour of the side that owns it. The session VWAP is anchored on the day's largest distribution.</p>
-  <figure class="reveal"><picture><source srcset="assets/inside/execution.webp" type="image/webp"><img src="assets/inside/execution.jpg" width="1326" height="1042" loading="lazy" alt="Execution chart, ES 4 point range, Monday 9 November 2026 RTH: distributions with owner-coloured levels and the session VWAP bands."></picture></figure>
-  <figcaption>Mon 9 Nov 2026 · RTH · drawn from the studies' own data</figcaption>
-</section>
-
-<section class="chart">
-  <div class="meta"><span class="n">02</span><h2>Stacks</h2><span class="bars">ES · 4 PT RANGE</span></div>
-  <p>The larger levels from yesterday and today. Levels close together are stacked into one area, labelled with its range, owner and size.</p>
-  <figure class="reveal"><picture><source srcset="assets/inside/stacks.webp" type="image/webp"><img src="assets/inside/stacks.jpg" width="1600" height="909" loading="lazy" alt="Stack chart, ES 4 point range, Friday 6 November into the Sunday open: stacked buyer areas labelled with range and size, and the session profile."></picture></figure>
-  <figcaption>Fri 6 Nov into the Sun 8 Nov open</figcaption>
-</section>
-
-<section class="chart">
-  <div class="meta"><span class="n">03</span><h2>HTF</h2><span class="bars">ES · 8 PT RANGE</span></div>
-  <p>The 24-point distributions of the last five sessions, one five-day profile, and the balances. The levels the week is built on.</p>
-  <figure class="reveal"><picture><source srcset="assets/inside/htf.webp" type="image/webp"><img src="assets/inside/htf.jpg" width="1600" height="976" loading="lazy" alt="HTF chart, ES 8 point range, the five sessions 2 to 6 November: higher-timeframe distributions, the VWAP of the largest one, and the five-day profile."></picture></figure>
-  <figcaption>The five sessions 2–6 Nov 2026</figcaption>
-</section>
-
-<section class="disc">
-  <div class="h"><div class="kick">04 · THE DISCORD</div></div>
-  <div><b>STUDIES</b><span>Every update posted in #studies with its setup. One study set builds each chart.</span></div>
-  <div><b>REVIEWS</b><span>Market reviews read through these same charts.</span></div>
-  <div><b>SETUP</b><span>Help from Anthony getting Sierra Chart and the charts running.</span></div>
-</section>
-
-<section class="end">
-  <div class="price">$100 <span>/ month · cancel any time</span></div>
-  <a class="btn" href="https://members.anthonyslab.shop/checkout?plan=149330" id="join"><span class="dot"></span>ENTER</a>
-  <small>Sierra Chart for Windows and market data are bought separately. <a href="setup.html" style="color:inherit">Setup guide</a>.</small>
-</section>
-
-<footer>
-  <span>ANTHONY’S VAULT · NOT TRADING ADVICE</span>
-  <span><a href="index.html">HOME</a> · <a href="setup.html">SETUP GUIDE</a> · <a href="https://members.anthonyslab.shop/account">MEMBERS</a> · <a href="https://www.tiktok.com/@nasdaqant">TIKTOK</a></span>
-</footer>
-<script>
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
-  document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
-  document.getElementById("join").addEventListener("click",()=>{try{plausible("Join click",{props:{page:"inside"}})}catch(e){}});
-</script>
-</body>
-</html>
+:root{color-scheme:dark;--x:max(18px,3.4vw);--ink:#ecebe6;--ink2:#bdbcb5;--ink3:#918f88;--line:#232427;--red:#941c22;--hot:#c0393f}
+*{box-sizing:border-box;min-width:0;margin:0}html{scroll-snap-type:y proximity;scroll-padding-top:0;background:#050505}
+body{color:var(--ink2);font:400 17px/1.5 "Inter","Helvetica Neue","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2{color:var(--ink);font-weight:300;letter-spacing:-.022em;line-height:1.06;text-wrap:balance;font-size:clamp(40px,min(6vw,10.5vh),96px)}h3{color:var(--ink);font-weight:400;font-size:20px}a{color:inherit}canvas{display:block;width:100%;height:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;background:var(--red);border:1px solid var(--red);color:#fff;text-decoration:none;font-weight:500;font-size:17px;line-height:1;font-family:inherit;cursor:pointer}.btn:hover{background:var(--hot);border-color:var(--hot)}:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-snap-type:none}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>header{position:fixed;z-index:5;inset:0 0 auto;background:#050505;padding:0 var(--x)}header>div{display:flex;align-items:center;justify-content:space-between;height:62px}header img{width:34px;height:34px;filter:brightness(1.7)}.home{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;min-height:44px}header .btn{min-height:44px;padding:0 18px;font-size:16px}#seg{display:flex;gap:5px}#seg a{flex:1;padding:4px 0 10px;margin-bottom:-6px}#seg i{display:block;height:3px;background:#303237;overflow:hidden}#seg b{display:block;height:100%;width:100%;background:#ecebe6;transform:scaleX(0);transform-origin:0 0}
+.clip{height:100svh;min-height:560px;padding-top:78px;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-rows:auto minmax(0,1fr) auto}.top{padding:clamp(6px,1.6vh,20px) var(--x) clamp(8px,1.4vh,14px)}.sub{color:var(--ink2);font-size:clamp(19px,1.7vw,25px);line-height:1.35;margin-top:clamp(6px,1vh,12px)}.stage{cursor:pointer;touch-action:pan-y}
+.say{padding:clamp(10px,1.8vh,20px) var(--x) max(18px,2.6vh);display:grid;gap:14px 40px;align-items:end}.line{min-height:86px}.line p{color:var(--ink);font-size:clamp(21px,2.1vw,31px);line-height:1.25;letter-spacing:-.01em;text-wrap:balance}.line small{display:block;font-size:16px;color:var(--ink2);margin-top:5px}.line.in>*{animation:in .32s ease-out}@keyframes in{from{opacity:.15;transform:translateY(5px)}}
+.act{display:flex;gap:10px}.act a,.act button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;background:none;border:1px solid #3a3c42;color:var(--ink);font-size:16px;line-height:1;font-family:inherit;text-decoration:none;cursor:pointer}.act :is(a,button):hover{border-color:#8d8b85}.act [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#0a0a0a}
+@media(min-width:900px){.say{grid-template-columns:minmax(0,1fr) auto}.line{min-height:74px}}@media(max-height:640px){.sub{display:none}}</style>
+<header><div><a class="home" href="#paid"><img src="assets/vault.svg" alt="">Anthony's Vault</a><a class="btn" href="#get">Join, $100/mo</a></div><nav id="seg" aria-label="Parts of this page"></nav></header>
+<main>
+<section class="clip" id="paid"><div class="top"><h1>See where the market is positioned.</h1><p class="sub">Custom Sierra Chart tools that map ES inventory from volume, so you can see which side is underwater.</p></div><canvas class="stage" role="img" aria-label="December 14. 15,053 contracts trade at an average of 7,113.50. Price falls 47 points, returns to 7,113.50 at 1:41 PM, then falls 64 points by the close."></canvas><div class="say"><div class="line"><p>64 points lower by the close.</p><small>S&amp;P 500 futures (ES), December 14</small></div><div class="act"><button type="button" class="pp">Play it again</button><a href="#holds">Next</a></div></div></section>
+<section class="clip" id="holds"><div class="top"><h2>See which side is under pressure.</h2><p class="sub">Once price leaves the inventory, one side is holding a loser.</p></div><canvas class="stage" role="img" aria-label="December 16. 148,896 contracts trade at an average of 6,997.50. Price leaves, comes back, holds, then runs, and closes 32 points higher."></canvas><div class="say"><div class="line"><p>32 points higher at the close.</p><small>S&amp;P 500 futures (ES), December 16</small></div><div class="act"><button type="button" class="pp">Play it again</button><a href="#vwap">Next</a></div></div></section>
+<section class="clip" id="vwap"><div class="top"><h2>VWAP</h2><p class="sub">Anchored to the largest inventory of the day. When a bigger one builds, it re-anchors by itself.</p></div><canvas class="stage" role="img" aria-label="December 16. The Vault VWAP starts over three times. The normal VWAP keeps counting from 9:30."></canvas><div class="say"><div class="line"><p>Mine starts at the largest inventory.</p><small>Price above it means those longs are winning</small></div><div class="act"><button type="button" class="pp">Play it again</button><a href="#distributions">Next</a></div></div></section>
+<section class="clip" id="distributions"><div class="top"><h2>Distributions</h2><p class="sub">The areas where inventory was built, drawn live as the day trades.</p></div><canvas class="stage" role="img" aria-label="December 16. The POC of the latest distribution follows price up while the normal POC stays at 6,989.75 until 3:51 PM."></canvas><div class="say"><div class="line"><p>At 3:51 the normal POC catches up.</p><small>The distributions were already there two hours earlier</small></div><div class="act"><button type="button" class="pp">Play it again</button><a href="#profile">Next</a></div></div></section>
+<section class="clip" id="profile"><div class="top"><h2>Profile</h2><p class="sub">Selling and buying at every price, so you can see where one side was aggressive.</p></div><canvas class="stage" role="img" aria-label="December 16. A two sided volume profile with the heaviest one sided rows bright."></canvas><div class="say"><div class="line"><p>Bright rows are where one side was much heavier.</p><small>December 16 including overnight. The faded one is the day before.</small></div><div class="act"><button type="button" class="pp">Play it again</button><a href="#normal">Next</a></div></div></section>
+<section class="clip" id="normal"><div class="top"><h2>The full view.</h2><p class="sub">All three on one chart, open to close, on an ordinary Monday.</p></div><canvas class="stage" role="img" aria-label="December 21. Distributions, VWAP and profile together on a sideways day."></canvas><div class="say"><div class="line"><p>It closes about where it opened.</p><small>Opened 7,414.75, closed 7,413.00. Plenty of days look like this.</small></div><div class="act"><button type="button" class="pp">Play it again</button><a href="#get">Next</a></div></div></section>
+<style>.get{scroll-snap-align:start;max-width:1500px;margin:0 auto;padding:clamp(110px,15vh,160px) var(--x) 60px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(44px,6vw,90px)}.price{color:var(--ink);font-weight:300;font-size:clamp(64px,9vw,120px);line-height:1;letter-spacing:-.04em;margin:18px 0 6px}.price span{display:block;margin-top:10px;font-size:22px;letter-spacing:0;color:var(--ink2)}ul{list-style:none;padding:0}.get li{border-top:1px solid var(--line);padding:15px 0;color:var(--ink);font-size:19px}.get li span{display:block;color:var(--ink2);font-size:16px}#paid h1{font-size:clamp(34px,min(4.9vw,9vh),78px)}.rows{margin:26px 0 16px;font-size:17px}.tot{border-top:1px solid #4a4c52;color:var(--ink)}.need{max-width:46ch;margin-bottom:22px;font-size:16px}.who{border-top:1px solid var(--line);padding-top:22px;margin-top:6px}.who p{margin-top:8px;max-width:50ch}#follow,.q{scroll-margin-top:74px}.rows div{display:flex;justify-content:space-between;gap:16px;padding:9px 0}@media(max-width:800px){.get{grid-template-columns:minmax(0,1fr)}}
+.sun{background:#0d0e10;border-block:1px solid var(--line)}.sun>div{max-width:1500px;margin:0 auto;padding:clamp(52px,8vh,90px) var(--x);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(44px,6vw,90px);align-items:end}.sun h2,.q h2{font-size:clamp(32px,4vw,58px)}.sun p{margin-top:12px;max-width:44ch}form{display:flex;flex-wrap:wrap;gap:10px}input{flex:1 1 210px;min-height:52px;background:#050505;border:1px solid #4a4c52;color:var(--ink);font-size:17px;font-family:inherit;padding:0 16px}#msg{font-size:16px;min-height:24px}@media(max-width:800px){.sun>div{grid-template-columns:minmax(0,1fr)}}
+.q{max-width:1500px;margin:0 auto;padding:clamp(52px,8vh,90px) var(--x)}.q h2{margin-bottom:24px}details{border-top:1px solid var(--line)}summary{cursor:pointer;color:var(--ink);font-size:19px;padding:16px 36px 16px 0;list-style:none;position:relative}summary::-webkit-details-marker{display:none}summary::after{content:"+";position:absolute;right:4px;top:11px;font-size:24px;color:var(--ink3)}details[open] summary::after{content:"\2212"}details p{max-width:66ch;padding:0 0 20px}footer{border-top:1px solid var(--line);font-size:15px;color:var(--ink3);padding:24px var(--x) 50px;display:flex;flex-wrap:wrap;gap:4px 24px}footer p{flex:1 1 320px;max-width:75ch}footer a{padding:10px 0}</style>
+<section class="get" id="get"><div><h2>Get the charts.</h2><p class="price">$100 <span>a month, cancel any time</span></p><div class="rows"><div><span>Anthony's Vault</span><span>$100</span></div><div><span>Sierra Chart Package 11, paid to Sierra</span><span>$46</span></div><div class="tot"><span>Total before market data</span><span>$146 a month</span></div></div><p class="need">Market data comes through your prop firm, or from Sierra. You'll need a Windows PC. On TradingView or NinjaTrader? You can still <a href="#follow">follow along for free.</a></p><a class="btn" style="width:100%;max-width:420px" href="https://members.anthonyslab.shop/checkout?plan=149330">Join the Vault</a><p class="need" style="margin-top:20px">14-day refund. If you set it up, give it a real try and it's not for you, message me within 14 days and I'll refund you.</p></div>
+<div><h3 style="margin-bottom:14px">What you get</h3><ul><li>VWAP, distributions and profile<span>Built for ES futures. Already set up, so you load the chart files and go.</span></li><li>Every update I make<span>You use what I use.</span></li><li>How to read them<span>I walk you through every part.</span></li><li>The private Discord<span>Market reviews, and chart visuals for any day.</span></li><li>Help getting set up<span>From me. No signals and no trade calls.</span></li></ul><div class="who"><h3>Who's behind this</h3><p>I'm Anthony. I trade ES every day from these charts. I built them for myself first, then opened them up to a small group. If you have a question before joining, email me at <a href="mailto:contact@anthony.trade">contact@anthony.trade</a>.</p></div></div></section>
+<section class="sun" id="follow" data-p="get"><div><div><h2>Not ready? Follow along for&nbsp;free.</h2><p>I post how I read the market with these charts. You don't need Sierra Chart to watch.</p></div><div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="https://www.youtube.com/@AnthonysVault">Watch on YouTube</a><a class="btn" style="background:none;border:1px solid #4a4c52" href="https://www.tiktok.com/@nasdaqant">Follow on TikTok</a></div></div></section>
+<section class="q" data-p="get"><h2>Questions</h2><details><summary>I already trade orderflow. What's different?</summary><p>The starting point. A normal VWAP or profile starts at a time on the clock. Mine starts where a position was built. The chart finds the distributions for you as the day trades, anchors the VWAP to the largest one, and moves it when a bigger one takes over. You don't draw or anchor anything by hand.</p></details><details><summary>How do you know where inventory is?</summary><p>It's a read, built from real volume. Nobody can see every trader's open position. When heavy volume trades in one area, I assume positions were built there, on both sides. Below that area the longs are underwater. Above it, the shorts are.</p></details><details><summary>I'm new to this. Where do I start?</summary><p>Start with my <a href="https://www.youtube.com/@AnthonysVault">YouTube videos</a>. If those make sense to you, the charts will too.</p></details><details><summary>Does it work on TradingView, NinjaTrader or a Mac?</summary><p>No. It only runs in Sierra Chart on Windows. My <a href="setup.html">free setup guide</a> takes you from a new PC to a live chart.</p></details><details><summary>Does it work on NQ or other markets?</summary><p>No. The tools are built for ES futures only.</p></details><details><summary>Can I use it with a prop firm account?</summary><p>Yes, if your firm gives you a Rithmic login that works with Sierra Chart. If your account is on Tradovate, email me before you join.</p></details><details><summary>What happens after I pay?</summary><p>I send you the Discord invite. You send me your Sierra username, I turn the charts on for your account, and you load the chart files.</p></details><details><summary>Will this make me profitable?</summary><p>I can't promise that. It shows you where inventory likely sits and which side is underwater. The decisions and the risk are yours.</p></details></section></main>
+<footer><p>Not trading advice. Trading futures can lose you money.</p><a href="https://www.tiktok.com/@nasdaqant">TikTok</a><a href="https://www.youtube.com/@AnthonysVault">YouTube</a><a href="setup.html">Setup guide</a><a href="index.html">Home</a><a href="https://members.anthonyslab.shop/account">Members</a></footer>
+<script src="assets/inside/data.js?v=1222"></script><script src="assets/inside/app.js?v=1222"></script>
+<script>{const j=document.querySelector('a[href*="checkout?plan"]'),u=new URL(j.href);new URLSearchParams(location.search).forEach((v,k)=>{if(/^utm_/.test(k))u.searchParams.set(k,v)});j.href=u;j.addEventListener('click',()=>{try{plausible('Join click',{props:{page:'inside'}})}catch(e){}})}</script></body></html>
